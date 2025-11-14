@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Astatine 2</title>
+<link rel="icon" type="image/png" href="A.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body {
+  background:#0e0e0e;
+  color:white;
+  overflow:hidden;
+}
+
+/* Center layout */
+.container {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  width:70%; /* slim layout */
+  animation:floaty 6s ease-in-out infinite;
+}
+
+/* Main Title */
+.title {
+  font-size:3.8em;
+  font-weight:700;
+  color:#ffffff;
+  text-shadow:0 0 20px #ffffffaa,0 0 12px #9b59b6aa;
+  animation:zoomPulse 4s ease-in-out infinite;
+}
+
+/* Splash float glow */
+#splash2 {
+  font-size:1.4em;
+  color:#fff;
+  text-shadow:0 0 8px #fffaa,0 0 12px #9b59b6aa;
+  animation:floatGlow 3s ease-in-out infinite;
+  margin-top:15px; margin-bottom:35px;
+}
+
+/* Buttons */
+.buttons { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
+.buttons a { padding:10px 25px; background:#fff; color:#000; font-weight:600; border-radius:18px; text-decoration:none; font-size:1.15em; transition:0.3s; box-shadow:0 0 10px #ffffff55; }
+.buttons a:hover { transform:translateY(-3px) scale(1.05); box-shadow:0 0 20px #ffffffaa; }
+
+/* Animations */
+@keyframes zoomPulse { 0%,100%{transform:scale(1);text-shadow:0 0 20px #ffffffaa,0 0 12px #9b59b6aa;} 50%{transform:scale(1.07);text-shadow:0 0 35px #fffcc0,0 0 20px #ab59b6aa;} }
+@keyframes floatGlow { 0%,100% { transform:translateY(0); text-shadow:0 0 8px #fffaa,0 0 12px #9b59b6aa; } 50% { transform:translateY(-6px); text-shadow:0 0 12px #fffcc0,0 0 18px #ab59b6aa; } }
+@keyframes floaty { 0%,100%{transform:translate(-50%,-50%) translateY(0);} 50%{transform:translate(-50%,-50%) translateY(-10px);} }
+
+/* Snow Layer */
+#snow { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1; }
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="container">
+  <div class="title">Astatine 2</div>
+  <div class="splash" id="splash2"></div>
+  <div class="buttons">
+    <a href="games.html">Games</a>
+    <a href="creators.html">Creators</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQ7NJteMMv1LPDKMUy9KmJ2k607OQvxXFGvpQ-jm5UPMhIcQ/viewform?usp=header">Request Game</a>
+  </div>
+</div>
+
+<script>
+const splashes2 = [
+  "Games for Everyone", "New year, new look", "Astatine is an element.", "Gaming, but better.",
+  "Stay in School.", "When you genuinely just want to play a genuine game", "Please request games i don't know ball", "Retro Game page coming soon",
+  "Uhhh", "Wii Sports coming soon", "I don't fricking know just play a game", "Chuck E. Cheese but for cool web games",
+  "cornhub lol", "Rylan, we're adding Retro Bowl", "bro", "Alpha 2 out bro"
+];
+document.getElementById("splash2").textContent = splashes2[Math.floor(Math.random()*splashes2.length)];
+
+/* Snow */
+const canvas=document.getElementById("snow"); const ctx=canvas.getContext("2d"); let W,H;
+function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; } resize(); window.onresize=resize;
+const flakes=[]; for(let i=0;i<170;i++){ flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1+0.3}); }
+function draw(){ ctx.clearRect(0,0,W,H); ctx.fillStyle="rgba(255,255,255,0.5)"; ctx.beginPath(); flakes.forEach(f=>{ ctx.moveTo(f.x,f.y); ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true); }); ctx.fill(); move(); }
+function move(){ flakes.forEach(f=>{ f.y+=f.s; if(f.y>H) f.y=-10; }); }
+setInterval(draw,30);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
